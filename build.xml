@@ -22,7 +22,9 @@
   <property name="doc.home"          value="${app.home}/doc"/>
   
   <property name="build.home"        value="${app.home}/build/"/>
-  <property name="server.lib"		 value="lib/servlet-api/weblogic.jar"/>
+  <property name="tomcat.home"       value="/home/sam/opt/apache-tomcat-9.0.120"/>
+  <property name="server.lib"		 value="${tomcat.home}/lib/servlet-api.jar"/>
+  <property name="jsp.lib"           value="${tomcat.home}/lib/jsp-api.jar"/>
 
   <property name="javadoc.pkg.top"   value="com"/>
 
@@ -50,6 +52,7 @@
       <include name="*.jar"/>
     </fileset>
     <pathelement location="${server.lib}" />
+    <pathelement location="${jsp.lib}" />
   </path>
 
 
@@ -95,8 +98,6 @@
  <target name="clean" >
  
     <delete dir="${build.home}"/>
-    
-    <delete dir="${web.home}/WEB-INF/classes"/>
 
     <!-- delete the javadoc -->
     <delete dir="${doc.home}"/>
@@ -156,6 +157,8 @@
     	<fileset dir="lib">
       	  <include name="*.jar"/>
       	  <include name="*.zip"/>
+          <exclude name="servlet-api*.jar"/>
+          <exclude name="weblogic.jar"/>
     	</fileset>    
     	<fileset dir="lib/hibernate">
       	  <include name="*.jar"/>

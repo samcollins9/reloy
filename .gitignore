@@ -1,0 +1,22 @@
+# Local workflow artifacts
+.copilot-tracking/
+
+# Ant build outputs
+build/
+web/WEB-INF/classes/
+doc/api/
+*.war
+
+# Local database/runtime artifacts
+stp_database*
+*.log
+
+# Editor and OS files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
