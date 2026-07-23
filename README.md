@@ -1,4 +1,11 @@
-# reloy
+---
+title: reloy
+description: Build, deploy, and validate the preserved Reloy legacy sample on Tomcat 9
+ms.date: 2026-07-22
+ms.topic: how-to
+---
+
+## Overview
 
 Reloy was written in 2005 as part of a presentation to demonstrate basic implementations of several open source Java web libraries:
 
@@ -90,6 +97,14 @@ Deploy to the local Tomcat 9 installation without changing `build.properties`:
 ```bash
 ant -Ddeploy.dir=/home/sam/opt/apache-tomcat-9.0.120/webapps deploy
 test -f /home/sam/opt/apache-tomcat-9.0.120/webapps/reloy.war
+```
+
+When you need to verify fresh-schema changes such as username uniqueness or not-null constraints, stop Tomcat, remove the local HSQLDB files, and restart Tomcat before running the HTTP checks:
+
+```bash
+/home/sam/opt/apache-tomcat-9.0.120/bin/shutdown.sh
+rm -f stp_database.properties stp_database.script
+/home/sam/opt/apache-tomcat-9.0.120/bin/startup.sh
 ```
 
 Start Tomcat and validate the legacy pages:
