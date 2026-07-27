@@ -64,6 +64,7 @@ public final class EditUserAction extends BaseAction {
 
 	String username = request.getParameter("username");
 	User user = getUserDAO().getUser(username);
+    request.setAttribute("username", username);
 
 	// Create the user information form & populate it with User's fields
 	UserInfoForm uiForm = (UserInfoForm) form;

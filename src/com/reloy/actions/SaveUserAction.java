@@ -60,8 +60,8 @@ public final class SaveUserAction extends BaseAction {
 		HttpSession session = request.getSession();
 
 		UserInfoForm regform = (UserInfoForm) form;
-		String username = regform.getUsername();
-		User user = getUserDAO().getUser(username);
+        String username = regform.getUsername();
+        User user = getUserDAO().getUser(username);
 		if (user == null)
 			user = new User();
 		

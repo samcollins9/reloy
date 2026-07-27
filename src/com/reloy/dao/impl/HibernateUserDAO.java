@@ -46,16 +46,28 @@ public class HibernateUserDAO implements UserDAO{
 	}
 	
 	public void saveUser(User user){
+		Transaction tx = null;
   		try{
   		    // open session
   		  		Session session = HibernateUtil.currentSession();
-  		 		Transaction tx= session.beginTransaction();
+		 		tx = session.beginTransaction();
   		 		
-				session.save(user);
+				if (user.getId() == null) {
+					session.save(user);
+				} else {
+					session.update(user);
+				}
 				
   		  		tx.commit();
   		  		session.close();
 	  	}catch (Exception e){
+	  		if (tx != null) {
+	  			try {
+	  				tx.rollback();
+	  			} catch (Exception rollbackException) {
+	  				rollbackException.printStackTrace();
+	  			}
+	  		}
   	  		e.printStackTrace();
   		}finally{
   	        try{

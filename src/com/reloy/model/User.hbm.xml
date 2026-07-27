@@ -9,7 +9,7 @@
         <id name="id" column="id" type="long">
             <generator class="increment"/>
         </id>
-        <property name="username" column="username" type="string" />
+        <property name="username" column="username" type="string" not-null="true" unique="true" />
         <property name="firstname" column="firstname" type="string" />
         <property name="lastname" column="lastname" type="string" />
         
