@@ -57,12 +57,19 @@ public class AddUserAction extends BaseAction {
 		User user = null;
 
 		String username = (String) PropertyUtils.getSimpleProperty(form, "username");
+		if (username != null) {
+			username = username.trim();
+		}
 
 		UserDAO userDAO = getUserDAO();
 
 	// Validate the request parameters specified by the user
 		ActionErrors errors = new ActionErrors();
-		user = userDAO.getUser(username);
+		if (username == null || username.length() == 0) {
+			errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.username.required"));
+		} else {
+			user = userDAO.getUser(username);
+		}
 
 	    if (user != null)
        		errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.username.unique"));
