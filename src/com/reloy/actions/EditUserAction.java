@@ -9,6 +9,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.beanutils.PropertyUtils;
 
+import org.apache.struts.action.ActionError;
+import org.apache.struts.action.ActionErrors;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
@@ -63,7 +65,24 @@ public final class EditUserAction extends BaseAction {
 	HttpSession session = request.getSession();
 
 	String username = request.getParameter("username");
+    if (username != null) {
+        username = username.trim();
+    }
+
+    ActionErrors errors = new ActionErrors();
+    if (username == null || username.length() == 0) {
+        errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.username.notfound"));
+        saveErrors(request, errors);
+        return mapping.findForward("viewusers");
+    }
+
 	User user = getUserDAO().getUser(username);
+    if (user == null) {
+        errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.username.notfound"));
+        saveErrors(request, errors);
+        return mapping.findForward("viewusers");
+    }
+
     request.setAttribute("username", username);
 
 	// Create the user information form & populate it with User's fields

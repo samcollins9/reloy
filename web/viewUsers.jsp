@@ -1,9 +1,12 @@
 <%@ taglib uri="http://displaytag.sf.net" prefix="display" %>
+<%@ taglib uri="/WEB-INF/tlds/struts-html.tld" prefix="html" %>
 
 <html>
 <body>
 
 Users:<br/><br/>
+
+<html:errors/>
 
 <display:table name="userList" requestURI="viewusers.do" export="true" pagesize="10" sort="list" id="user" >
 
