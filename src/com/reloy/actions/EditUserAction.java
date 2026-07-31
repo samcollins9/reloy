@@ -84,6 +84,7 @@ public final class EditUserAction extends BaseAction {
     }
 
     request.setAttribute("username", username);
+    session.setAttribute("editUsername", username);
 
 	// Create the user information form & populate it with User's fields
 	UserInfoForm uiForm = (UserInfoForm) form;

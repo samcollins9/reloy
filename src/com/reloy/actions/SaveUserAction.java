@@ -8,7 +8,7 @@ import javax.servlet.http.HttpSession;
 import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.beanutils.PropertyUtils;
 
-//import org.apache.struts.action.ActionError;
+import org.apache.struts.action.ActionError;
 import org.apache.struts.action.ActionErrors;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
@@ -58,26 +58,57 @@ public final class SaveUserAction extends BaseAction {
 		Locale locale = getLocale(request);
 		MessageResources messages = getResources(request);
 		HttpSession session = request.getSession();
+        String editUsername = (String) session.getAttribute("editUsername");
+        if (editUsername != null) {
+            editUsername = editUsername.trim();
+            if (editUsername.length() == 0) {
+                editUsername = null;
+            }
+        }
 
 		UserInfoForm regform = (UserInfoForm) form;
-        String username = regform.getUsername();
-        User user = getUserDAO().getUser(username);
-		if (user == null)
-			user = new User();
+        String postedUsername = regform.getUsername();
+        if (postedUsername != null) {
+            postedUsername = postedUsername.trim();
+        }
 		
 	// Was this transaction cancelled?
 		if (isCancelled(request)) {
 			log.info("Action cancelled");
+            session.removeAttribute("editUsername");
 			return mapping.findForward("success");
 		}
 
     // Validate the transactional control token
 		ActionErrors errors = new ActionErrors();
+        String effectiveUsername = editUsername != null ? editUsername : postedUsername;
 
 
 	// Validate the request parameters specified by the user
-		String value = null;
-		value = regform.getUsername();
+        if (effectiveUsername == null || effectiveUsername.length() == 0) {
+            errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.username.required"));
+        }
+
+        if (editUsername != null && postedUsername != null && !editUsername.equals(postedUsername)) {
+            log.warn("Ignored tampered username during edit save: " + postedUsername);
+        }
+
+        User user = null;
+        if (effectiveUsername != null) {
+            user = getUserDAO().getUser(effectiveUsername);
+        }
+
+        if (editUsername != null && user == null) {
+            errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.username.notfound"));
+            saveErrors(request, errors);
+            return mapping.findForward("viewusers");
+        }
+
+        if (user == null) {
+            user = new User();
+        }
+
+        regform.setUsername(effectiveUsername);
 
 	// Report any errors we have discovered back to the original form
 		if (!errors.isEmpty()) {
@@ -110,6 +141,8 @@ public final class SaveUserAction extends BaseAction {
             else
                 session.removeAttribute(mapping.getAttribute());
         }
+
+		session.removeAttribute("editUsername");
 
     	return (mapping.findForward("success"));
 
