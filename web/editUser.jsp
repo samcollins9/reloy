@@ -4,6 +4,8 @@
 <html>
 <body>
 
+<html:errors/>
+
 <html:form action="/saveuser.do">
 
 <table border="0" width="100%">

@@ -68,7 +68,7 @@ public class HibernateUserDAO implements UserDAO{
 	  				rollbackException.printStackTrace();
 	  			}
 	  		}
-  	  		e.printStackTrace();
+	  			throw new RuntimeException("Error saving user", e);
   		}finally{
   	        try{
   	       		HibernateUtil.closeSession();

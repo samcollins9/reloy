@@ -90,6 +90,7 @@ public class AddUserAction extends BaseAction {
 		session = request.getSession(true);
 
 		request.setAttribute("username", username);
+		saveToken(request);
 		forward = mapping.findForward( "success" );
 
 		return forward;

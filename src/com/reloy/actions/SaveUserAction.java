@@ -83,6 +83,12 @@ public final class SaveUserAction extends BaseAction {
 		ActionErrors errors = new ActionErrors();
         String effectiveUsername = editUsername != null ? editUsername : postedUsername;
 
+        if (!isTokenValid(request)) {
+            errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.transaction.token"));
+            saveErrors(request, errors);
+            return mapping.getInputForward();
+        }
+
 
 	// Validate the request parameters specified by the user
         if (effectiveUsername == null || effectiveUsername.length() == 0) {
@@ -131,8 +137,17 @@ public final class SaveUserAction extends BaseAction {
          throw new ServletException("Subscription.populate", t);
      }
 
-	//save user (to original data source		
-		getUserDAO().saveUser( user );
+    //save user (to original data source
+        try {
+            getUserDAO().saveUser(user);
+        } catch (RuntimeException e) {
+            log.error("Registration.save", e);
+            errors.add(ActionErrors.GLOBAL_ERROR, new ActionError("error.user.save"));
+            saveErrors(request, errors);
+            return mapping.getInputForward();
+        }
+
+        resetToken(request);
 		
 	// Remove the obsolete form bean
 		if (mapping.getAttribute() != null) {
